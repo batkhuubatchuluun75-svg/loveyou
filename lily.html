@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Happy Birthday, loml Ari</title>
+<meta name="claude:search" content="A birthday card: an animated rainbow lily woven from 22,186 tiny “I love you” phrases in over a hundred languages. It grows from stem to bloom, rotates in 3D, and you can pinch to zoom, drag to spin and tap to replay. Black background, glowing typographic particle art.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#000;color:#fff;font-family:ui-monospace,Menlo,monospace;overflow:hidden;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#chips{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:2}
+.c{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid #444;color:#777;transition:.4s}
+.c.on{background:#a56bff;border-color:#a56bff;color:#fff}
+#zb{position:fixed;right:14px;top:50%;z-index:3;display:flex;flex-direction:column;gap:8px}
+#zb button{width:38px;height:38px;border-radius:50%;border:1px solid #555;background:#111a;color:#fff;font-size:20px}
+#hud{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:2;pointer-events:none}
+#nums{display:flex;gap:22px;align-items:flex-end}
+#nums b{font:700 30px/1 system-ui,sans-serif;display:block}
+#nums span{font-size:10px;color:#888;letter-spacing:.08em}
+h1{font:700 24px/1.2 system-ui,sans-serif;margin:12px 0 2px}
+h1 i{font-style:normal;background:linear-gradient(90deg,#ff5a7a,#ffb347,#6be37a,#4fb4ff,#b06bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 6px;font-size:11px;color:#777}
+#term{font-size:11px;line-height:1.5;color:#7fdcb5;height:50px;overflow:hidden;white-space:pre}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="chips"><span class="c on">bud</span><span class="c">stem</span><span class="c">bloom</span><span class="c">read</span><span class="c">love</span></div>
+<div id="zb"><button id="zi">+</button><button id="zo">−</button></div>
+<div id="hud">
+<div id="nums"><div><b id="n1">0</b><span>PHRASES WOVEN</span></div><div><b id="n2" style="font-size:22px">0</b><span>LANGUAGES</span></div></div>
+<h1>Happy Birthday,<br><i>loml Ari</i> 💜</h1>
+<p id="sub"></p>
+<div id="term"></div>
+</div>
+<script>
+const L=("English|I love you;Mongolian|Би чамд хайртай;Spanish|Te amo;French|Je t’aime;German|Ich liebe dich;Italian|Ti amo;Portuguese|Eu te amo;Japanese|愛してる;Korean|사랑해;Chinese|我爱你;Cantonese|我愛你;Russian|Я тебя люблю;Arabic|أحبك;Hindi|मैं तुमसे प्यार करता हूँ;Urdu|مجھے تم سے محبت ہے;Turkish|Seni seviyorum;Greek|Σ’αγαπώ;Swahili|Nakupenda;Luganda|Nkwagala;Chichewa|Ndikukonda;Lingala|Nalingi yo;Dutch|Ik hou van jou;Polish|Kocham cię;Swedish|Jag älskar dig;Finnish|Rakastan sinua;Thai|ฉันรักเธอ;Vietnamese|Anh yêu em;Indonesian|Aku cinta kamu;Malay|Saya cintakan awak;Tagalog|Mahal kita;Hebrew|אני אוהב אותך;Persian|دوستت دارم;Ukrainian|Я тебе кохаю;Czech|Miluji tě;Slovak|Milujem ťa;Hungarian|Szeretlek;Romanian|Te iubesc;Bulgarian|Обичам те;Serbian|Волим те;Croatian|Volim te;Slovenian|Ljubim te;Welsh|Dw i’n dy garu di;Irish|Tá grá agam duit;Scottish Gaelic|Tha gaol agam ort;Icelandic|Ég elska þig;Norwegian|Jeg elsker deg;Danish|Jeg elsker dig;Hawaiian|Aloha au iā ʻoe;Maori|Aroha ahau ki a koe;Samoan|Ou te alofa ia te oe;Zulu|Ngiyakuthanda;Xhosa|Ndiyakuthanda;Yoruba|Mo nifẹ rẹ;Igbo|Enwere m gị n’obi;Hausa|Ina son ka;Amharic|እወድሻለሁ;Somali|Waan ku jecelahay;Afrikaans|Ek is lief vir jou;Nepali|म तिमीलाई माया गर्छु;Bengali|আমি তোমাকে ভালোবাসি;Tamil|நான் உன்னை காதலிக்கிறேன்;Telugu|నేను నిన్ను ప్రేమిస్తున్నాను;Kannada|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ;Malayalam|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു;Marathi|मी तुझ्यावर प्रेम करतो;Gujarati|હું તને પ્રેમ કરું છું;Punjabi|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ;Sinhala|මම ඔබට ආදරෙයි;Burmese|ချစ်တယ်;Khmer|ខ្ញុំស្រលាញ់អ្នក;Lao|ຂ້ອຍຮັກເຈົ້າ;Kazakh|Мен сені жақсы көремін;Uzbek|Seni sevaman;Kyrgyz|Мен сени сүйөм;Tajik|Ман туро дӯст медорам;Azerbaijani|Səni sevirəm;Georgian|მიყვარხარ;Armenian|Ես քեզ սիրում եմ;Esperanto|Mi amas vin;Catalan|T’estimo;Basque|Maite zaitut;Galician|Quérote;Latin|Amo te;Albanian|Të dua;Macedonian|Те сакам;Lithuanian|Aš tave myliu;Latvian|Es tevi mīlu;Estonian|Ma armastan sind;Maltese|Inħobbok;Luxembourgish|Ech hunn dech gär;Breton|Karout a ran ac’hanout;Yiddish|איך האב דיך ליב;Tibetan|ངས་ཁྱེད་ལ་དགའ་པོ་ཡོད;Uyghur|مەن سېنى ياخشى كۆرىمەن;Haitian Creole|Mwen renmen w;Quechua|Munakuyki;Guarani|Rohayhu;Malagasy|Tiako ianao;Shona|Ndinokuda;Kinyarwanda|Ndagukunda;Wolof|Dama la bëgg;Navajo|Ayóó ʼanííníshʼní").split(";").map(s=>s.split("|"));
+const NL=L.length;document.getElementById("sub").textContent="22,186 ways to say “I love you” · "+NL+" languages · pinch to zoom · tap to replay";
+// 0-6 deep rainbow, 7-13 light, 14-15 green, 16 stamen
+const COLS=["#e0245e","#ff7a1a","#ffc400","#2fbf5a","#1fa0ff","#4a4fe0","#a43cf0","#ff9db8","#ffc999","#fff0a0","#a8f0b8","#a6dcff","#b9bcff","#dcb4ff","#3f9f78","#8fe0bd","#ff8a2a"];
+const sp=L.map(([,t])=>COLS.map(c=>{const k=document.createElement("canvas"),x=k.getContext("2d");x.font="20px system-ui,sans-serif";k.width=Math.ceil(x.measureText(t).width)+4;k.height=26;x.font="20px system-ui,sans-serif";x.textBaseline="middle";x.fillStyle=c;x.fillText(t,2,14);return k}));
+const N=22186,P=[],R=Math.random,TP=Math.PI;
+function add(x,y,z,c,o,big){P.push({x,y,z,s:(R()*NL)|0,c,o,k:(.75+R()*.5)*(big?1.3:1)})}
+const sx=z=>.1*Math.sin(z*1.3);
+// petals: 6 (3 outer + 3 inner), rainbow by azimuth
+for(let pi=0;pi<6;pi++){const al=pi*TP/3+(pi%2?.0:0)+(pi%2?TP/6:0)*0,inner=pi%2,open=inner?.8:1.15;
+for(let i=0;i<2100;i++){const u=Math.pow(R(),.85),v=R()*2-1;
+const w=.3*Math.pow(Math.sin(TP*Math.pow(u,.75)),.85)*(inner?1.1:.95);
+const r=u*1.15,z=.2+open*.5*Math.sin(u*2.1)-.25*u*u+v*v*.12*(1-u)+Math.sin(u*14)*.018*Math.abs(v)*u;
+const rr=r+(Math.abs(v)*w*Math.abs(v)*.4),ca=Math.cos(al),sa=Math.sin(al),off=v*w;
+const ci=Math.floor(pi*7/6+u*1.4+R()*.3)%7;
+const stripe=Math.abs(v)<.3&&u>.08&&u<.85||(R()<.07&&u<.7);
+add(ca*rr-sa*off,sa*rr+ca*off,z,stripe?ci:7+ci,.4+inner*.04+u*.4,1)}}
+// stamens + pistil
+for(let s=0;s<7;s++){const al=s*TP/3.5,L2=s==6?1.0:.85;for(let i=0;i<170;i++){const u=R()*(i>150?1:.97),r=.04+.55*u*L2*(s==6?.5:1),z=.2+.8*Math.sin(u*1.4)*L2;
+add(Math.cos(al)*r+R()*.01,Math.sin(al)*r,z,16,.88+u*.07)}}
+// stem
+for(let i=0;i<2800;i++){const u=R(),z=.15-u*2.9,a=R()*2*TP,r=.04*(1+.4*(1-u))*(.6+R()*.5);add(sx(z)+r*Math.cos(a),r*Math.sin(a),z,14+(R()<.4?1:0),.05+u*.25)}
+// leaves
+const NLf=6,per=Math.floor((N-P.length)/NLf);
+for(let l=0;l<NLf;l++){const al=l*2.4,z0=-.5-l*.38,len=.9-l*.04;const cnt=l==NLf-1?N-P.length:per;
+for(let i=0;i<cnt;i++){const u=R(),w=R()*2-1,wd=.1*Math.sin(TP*Math.pow(u,.6))*.9,d=u*len;
+const z=z0+Math.sin(u*2)*.28-u*u*.35+w*w*.03,ca=Math.cos(al),sa=Math.sin(al);
+add(sx(z0)+ca*d-sa*w*wd,sa*d+ca*w*wd,z,14+(R()<.35?1:0),.3+l*.01+u*.08)}}
+// camera
+let ang=0,tilt=.45,zoom=1,t0=performance.now();
+const cv=document.getElementById("cv"),g=cv.getContext("2d");let W,H,S,dpr;
+function rs(){dpr=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;S=Math.min(W,H*.55)*.4}
+rs();addEventListener("resize",rs);
+const pts=new Map();let moved=0,multi=false,pd=0;
+const dist=()=>{const a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+const cz=z=>Math.max(.4,Math.min(5,z));
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size==1){moved=0;multi=false}else{multi=true;pd=dist()}});
+cv.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+if(pts.size==2){const d=dist();zoom=cz(zoom*d/pd);pd=d}else{ang+=dx*.01;tilt=Math.max(-.2,Math.min(1.4,tilt+dy*.005));moved+=Math.abs(dx)+Math.abs(dy)}});
+const up=e=>{if(pts.delete(e.pointerId)&&pts.size==0&&!multi&&moved<6)t0=performance.now()};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom=cz(zoom*Math.exp(-e.deltaY*.001))},{passive:false});
+zi.onclick=()=>zoom=cz(zoom*1.25);zo.onclick=()=>zoom=cz(zoom/1.25);
+const chips=[...document.querySelectorAll(".c")],n1=document.getElementById("n1"),n2=document.getElementById("n2"),term=document.getElementById("term");
+const stg=[.1,.3,.9,.96,2];let lastT=0,lines=[];
+function frame(now){
+const t=(now-t0)/1000,prog=Math.min(1,t/16);
+if(pts.size==0)ang+=.004;
+g.fillStyle="#000";g.fillRect(0,0,W,H);
+const ca=Math.cos(ang),sa=Math.sin(ang),cb=Math.cos(tilt),sb=Math.sin(tilt),SS=S*zoom;
+const cx=W/2,cy=H*.44;let vis=0;
+for(let i=0;i<N;i++){const p=P[i],gk=(prog-p.o)/.04;if(gk<=0)continue;vis++;const k=gk>1?1:gk;
+const x1=p.x*ca-p.y*sa,y1=p.x*sa+p.y*ca,d=y1*cb-p.z*sb,pr=1/(1+d*.16);
+const X=cx+x1*SS*pr,Y=cy+(-(p.z*cb+y1*sb)+.95)*SS*pr;
+const im=sp[p.s][p.c],sc=.24*pr*S/150*zoom*p.k*k;
+g.drawImage(im,X-im.width*sc/2,Y-im.height*sc/2,im.width*sc,im.height*sc)}
+const st=stg.findIndex(v=>prog<v);chips.forEach((c,i)=>c.classList.toggle("on",i===st));
+n1.textContent=Math.min(N,vis).toLocaleString("en-US");n2.textContent=Math.min(NL,Math.floor(prog*NL*1.15));
+if(now-lastT>220&&prog>.05){lastT=now;const a=L[(R()*NL)|0];lines.push("+ "+a[0].toLowerCase()+"  "+a[1]);if(lines.length>3)lines.shift();term.textContent=lines.join("\n")}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
